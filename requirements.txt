@@ -1,0 +1,15 @@
+# No mandatory Python dependencies; the scripts call system ffmpeg and HandBrakeCLI.
+
+# Optional Python packages you may install locally:
+# - ffmpeg-python: a Python wrapper for ffmpeg (not required by these scripts)
+#   ffmpeg-python==0.2.0
+# - tqdm: progress bars for any wrapper you add
+#   tqdm==4.66.1
+
+# External (system) dependencies - install separately on Windows:
+# - ffmpeg (https://ffmpeg.org) — required for tone-mapping and ffmpeg-only mode
+# - HandBrakeCLI (https://handbrake.fr) — optional, used by HandBrakeScript.py
+
+# Example to create a venv and install optional packages:
+# python -m venv .venv
+# .\.venv\Scripts\pip.exe install -r requirements.txt
