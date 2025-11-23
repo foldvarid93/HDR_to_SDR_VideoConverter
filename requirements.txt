@@ -13,3 +13,8 @@
 # Example to create a venv and install optional packages:
 # python -m venv .venv
 # .\.venv\Scripts\pip.exe install -r requirements.txt
+
+# For building a Windows executable (optional):
+# pyinstaller will be installed into your Python environment when running the
+# `build_exe.ps1` script below. It is not required to run the scripts.
+pyinstaller>=5.0

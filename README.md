@@ -47,13 +47,31 @@ Available flags (HandBrakeScript.py)
 - `--use-ffmpeg-tonemap`: run ffmpeg tone-mapping (zscale+tonemap) before HandBrake.
 - `--skip-handbrake`: do not call HandBrake; useful if you only want the ffmpeg stage or HandBrake is not installed.
 - `--encoder`: `x264` or `x265` (HandBrake encoder), default `x264`.
-- `-q`, `--quality`: HandBrake quality value (lower = better), default 20.0.
+- `-q`, `--quality`: HandBrake quality value (lower = better), default 0.0.
 - `--overwrite`: overwrite existing outputs.
+ - `--prefer-gpu`: prefer GPU encoding (nvenc/qsv/amf) when available for ffmpeg operations.
 
 Notes
 - Make sure your ffmpeg build includes `zscale` and `tonemap` filters for best results. If those filters are missing, tone-mapping won't run.
 - If HandBrakeCLI is missing the script will fall back to ffmpeg-only mode when possible; if both are missing the script will exit with a clear error.
 - `VideoConverter.py` is provided for a direct ffmpeg-only workflow (single-file or directory) if you prefer not to use HandBrake.
+
+Building a Windows executable
+----------------------------
+
+If you want a single-file Windows executable (.exe) you can use PyInstaller. A helper script `build_exe.ps1` is included.
+
+Quick build (PowerShell):
+
+```powershell
+# In an elevated or developer PowerShell with Python available on PATH
+.\build_exe.ps1            # builds with console attached (useful for debug)
+.\build_exe.ps1 -NoConsole # builds GUI-only (no console)
+```
+
+The script will install `pyinstaller` into the active Python environment and produce `dist\HDR_to_SDR_VideoConverter.exe`.
+
+Important: the produced executable does not bundle external tools. Ensure `ffmpeg` and/or `HandBrakeCLI` are available on PATH at runtime.
 
 Troubleshooting
 - Verify ffmpeg is on PATH:
